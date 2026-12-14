@@ -21,6 +21,9 @@
   "packageManager": "pnpm@12.29.0",
   "type": "module",
   "dependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "express": "^5.3.0",
     "tsc-watch": "^7.2.1"
   }
 }
