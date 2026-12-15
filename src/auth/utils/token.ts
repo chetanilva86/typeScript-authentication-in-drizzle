@@ -2,7 +2,7 @@ import  Jwt  from "jsonwebtoken";
 
 
 
-interface userTokenplayload { 
+export interface userTokenplayload { 
     id:string
 }
 const  JWT_SECRET = "karinayadav"

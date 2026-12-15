@@ -3,8 +3,8 @@ import { signupPayloadModel } from "./models.js";
 import { db } from "../db/index.js";
 import { UsersTable } from "../db/schema.js";
 import { eq } from "drizzle-orm";
-import { createHmac, randomBytes } from "node:crypto";
-import { createUserToken } from "./utils/token.js";
+import { createHmac, publicDecrypt, randomBytes } from "node:crypto";
+import { createUserToken, type userTokenplayload } from "./utils/token.js";
 
 class Authenticationcontroller {
   public async handleSignup(req: Request, res: Response) {
@@ -95,9 +95,20 @@ class Authenticationcontroller {
       })
 
     }
-    // todo : token banao
+    
      const token = createUserToken ({id:userSelect.id})
     return res.json({message :'signin success',data:{token:token}})
+  }
+  public async handleme(req:Request,res:Response) {
+       // @ts-ignore
+    const {id} = req.user! as userTokenplayload
+     
+    const [userResult]= await db.select().from(UsersTable).where(eq(UsersTable.id,id))
+    return res.json({
+      firstname:userResult?.firstName,
+      lastname:userResult?.lastName,
+      email:userResult?.email
+    })
   }
 }
 
